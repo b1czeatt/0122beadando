@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="szamnegyes.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Grid x:Name="BoardGrid"
+          RowDefinitions="Auto,Auto,Auto"
+          ColumnDefinitions="Auto,Auto,Auto"
+          ColumnSpacing="10"
+          RowSpacing="10">
+
+         
+                <Label x:Name="C00" Grid.Row="0" Grid.Column="0" Text="0" FontSize="32" HorizontalOptions="Center"/>
+                <Label x:Name="C01" Grid.Row="0" Grid.Column="1" Text="0" FontSize="32" HorizontalOptions="Center"/>
+                <Label x:Name="C02" Grid.Row="0" Grid.Column="2" Text="0" FontSize="32" HorizontalOptions="Center"/>
+
+                <Label x:Name="C10" Grid.Row="1" Grid.Column="0" Text="0" FontSize="32" HorizontalOptions="Center"/>
+                <Label x:Name="C11" Grid.Row="1" Grid.Column="1" Text="0" FontSize="32" HorizontalOptions="Center"/>
+                <Label x:Name="C12" Grid.Row="1" Grid.Column="2" Text="0" FontSize="32" HorizontalOptions="Center"/>
+
+                <Label x:Name="C20" Grid.Row="2" Grid.Column="0" Text="0" FontSize="32" HorizontalOptions="Center"/>
+                <Label x:Name="C21" Grid.Row="2" Grid.Column="1" Text="0" FontSize="32" HorizontalOptions="Center"/>
+                <Label x:Name="C22" Grid.Row="2" Grid.Column="2" Text="0" FontSize="32" HorizontalOptions="Center"/>
+
+            </Grid>
+
+            
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="A" Clicked="OnA"/>
+                <Button Text="B" Clicked="OnB"/>
+                <Button Text="C" Clicked="OnC"/>
+                <Button Text="D" Clicked="OnD"/>
+            </HorizontalStackLayout>
+
+            <Button Text="Reset" Clicked="OnReset" BackgroundColor="Red" TextColor="White"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
