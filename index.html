@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Számnégyesek kezelése</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { width: 50px; margin: 5px; }
+        button { margin: 5px; }
+        #result { margin-top: 20px; white-space: pre; }
+    </style>
+</head>
+<body>
+
+<h2>Számnégyes rögzítése</h2>
+
+<input id="n1" type="number">
+<input id="n2" type="number">
+<input id="n3" type="number">
+<input id="n4" type="number">
+<button onclick="addFour()">Hozzáadás</button>
+
+<h2>Összes számnégyes lekérdezése</h2>
+<button onclick="getAll()">Lekérdez</button>
+
+<h2>Számnégyes lekérdezése index alapján</h2>
+<input id="idx" type="number">
+<button onclick="getById()">Lekérdez</button>
+
+<pre id="result"></pre>
+
+<script>
+const API = "http://localhost:3000/fours";
+
+function addFour() {
+    const data = [
+        parseInt(n1.value),
+        parseInt(n2.value),
+        parseInt(n3.value),
+        parseInt(n4.value)
+    ];
+
+    fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(d => result.textContent = JSON.stringify(d, null, 2));
+}
+
+function getAll() {
+    fetch(API)
+        .then(r => r.json())
+        .then(d => result.textContent = JSON.stringify(d, null, 2));
+}
+
+function getById() {
+    const id = idx.value;
+    fetch(`${API}/${id}`)
+        .then(r => r.json())
+        .then(d => result.textContent = JSON.stringify(d, null, 2));
+}
+</script>
+
+</body>
+</html>
